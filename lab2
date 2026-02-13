@@ -1,0 +1,146 @@
+package lab2;
+
+import java.util.Scanner;
+
+public class BankAccount {
+
+    private String name;
+    private double balance;
+    private String accountType;
+
+    private static int totalAccounts = 0;
+
+    // Constructors
+    public BankAccount(String name) {
+        this.name = name;
+        this.balance = 0;
+        this.accountType = "Savings";
+        totalAccounts++;
+    }
+
+    public BankAccount(String name, double balance) {
+        this.name = name;
+        this.balance = balance;
+        this.accountType = "Savings";
+        totalAccounts++;
+    }
+
+    public BankAccount(String name, double balance, String accountType) {
+        this.name = name;
+        this.balance = balance;
+        this.accountType = accountType;
+        totalAccounts++;
+    }
+
+    // Deposit methods
+    public void deposit(double amount) {
+        balance += amount;
+        System.out.println("Deposited: " + amount);
+    }
+
+    public void deposit(double amount, String type) {
+        balance += amount;
+        System.out.println("Deposited: " + amount + " via " + type);
+    }
+
+    public void displayInfo() {
+        System.out.println("\n--- Account Details ---");
+        System.out.println("Name        : " + name);
+        System.out.println("Type        : " + accountType);
+        System.out.println("Balance     : " + balance);
+    }
+
+    public static void displayTotalAccounts() {
+        System.out.println("Total Accounts Created: " + totalAccounts);
+    }
+
+    // MAIN METHOD WITH LOOP
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        BankAccount acc = null;
+
+        int choice;
+
+        do {
+            System.out.println("\n===== BANK MENU =====");
+            System.out.println("1. Create Account");
+            System.out.println("2. Deposit");
+            System.out.println("3. Display Account Info");
+            System.out.println("4. Display Total Accounts");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Name: ");
+                    String name = sc.nextLine();
+
+                    System.out.println("1. Default Account");
+                    System.out.println("2. With Initial Deposit");
+                    System.out.println("3. With Deposit and Type");
+                    int typeChoice = sc.nextInt();
+                    sc.nextLine();
+
+                    if (typeChoice == 1) {
+                        acc = new BankAccount(name);
+                    } 
+                    else if (typeChoice == 2) {
+                        System.out.print("Enter Initial Deposit: ");
+                        double dep = sc.nextDouble();
+                        acc = new BankAccount(name, dep);
+                    } 
+                    else {
+                        System.out.print("Enter Initial Deposit: ");
+                        double dep = sc.nextDouble();
+                        sc.nextLine();
+                        System.out.print("Enter Account Type: ");
+                        String accType = sc.nextLine();
+                        acc = new BankAccount(name, dep, accType);
+                    }
+
+                    System.out.println("Account Created Successfully!");
+                    break;
+
+                case 2:
+                    if (acc == null) {
+                        System.out.println("Create account first!");
+                    } else {
+                        System.out.print("Enter amount: ");
+                        double amt = sc.nextDouble();
+                        sc.nextLine();
+                        System.out.print("Enter deposit type (Cash/Cheque): ");
+                        String dtype = sc.nextLine();
+                        acc.deposit(amt, dtype);
+                    }
+                    break;
+
+                case 3:
+                    if (acc == null) {
+                        System.out.println("No account found!");
+                    } else {
+                        acc.displayInfo();
+                    }
+                    break;
+
+                case 4:
+                    BankAccount.displayTotalAccounts();
+                    break;
+
+                case 5:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
